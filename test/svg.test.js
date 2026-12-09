@@ -1,0 +1,11 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {renderSVG} from '../src/svg.js';
+import {handle} from '../src/worker.js';
+const render = obj => renderSVG(new URLSearchParams(obj));
+test('default SVG has animation, title and namespace',()=>{const s=render({});assert.match(s,/xmlns="http:\/\/www.w3.org\/2000\/svg"/);assert.match(s,/Nicholas Game Productions/);assert.match(s,/repeatCount="indefinite"/)});
+test('escapes user-controlled markup and rejects injected attributes',()=>{const s=render({lines:'<script>alert(1)</script>&',font:'" onload="alert(1)',color:'red;url(evil)'});assert.doesNotMatch(s,/<script| onload="|url\(evil\)/);assert.match(s,/&lt;/);assert.match(s,/#E6EDF3/)});
+test('one-shot keeps final line',()=>{const s=render({lines:'A;B',repeat:'false'});assert.doesNotMatch(s,/indefinite/);assert.match(s,/fill="freeze"/);assert.match(s,/values="0;1;1"/)});
+test('bounds dimensions and handles group sizes',()=>{const s=render({width:'99999',height:'-2',lines:'a;b;c',groups:'2,1'});assert.match(s,/width="2400" height="20"/);assert.equal((s.match(/<text /g)||[]).length,3)});
+test('handles Unicode graphemes',()=>{const s=render({lines:'👩‍💻é'});assert.equal((s.match(/<tspan /g)||[]).length,2)});
+test('HTTP endpoints',async()=>{let r=handle(new Request('https://example.com/api?lines=Hello'));assert.equal(r.status,200);assert.match(r.headers.get('content-type'),/image\/svg\+xml/);assert.match(await r.text(),/Hello/);r=handle(new Request('https://example.com/'));assert.match(await r.text(),/NGP Typing SVG/);assert.equal(handle(new Request('https://example.com/not-found')).status,404);assert.equal(handle(new Request('https://example.com/api',{method:'POST'})).status,405)});
