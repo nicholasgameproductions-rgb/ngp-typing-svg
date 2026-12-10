@@ -6,6 +6,12 @@ Animated text images by Nicholas Game Productions. A standalone SVG generator, w
 
 In [Cloudflare Workers & Pages](https://dash.cloudflare.com/), create a Worker by connecting this repository. Use `npx wrangler deploy` as the deploy command; no build command is required. Alternatively run `npx wrangler login` then `npm run deploy` locally.
 
+## Discord and GIFs
+
+Choose **Discord / GIF URL** in the editor or use `/typing.gif?lines=Hello+world&center=true&color=e5a7bb`. The `/api?format=gif&lines=Hello+world` form works too. Paste the direct URL in Discord, or download and upload the GIF if Discord does not unfurl it.
+
+GIFs use a built-in pixel font (ASCII plus a few extra characters), binary transparency, a maximum canvas of 1200×300, up to 100 sampled frames and a maximum animation duration of 120 seconds. Font family, font weight and fractional alpha are SVG-only. Original SVG URLs are unchanged.
+
 ## Local development
 
 Node.js 20 or newer is required. Run `npm test` to check the generator, and `npm start` to serve it on http://localhost:8787. Set PORT to override the default.
