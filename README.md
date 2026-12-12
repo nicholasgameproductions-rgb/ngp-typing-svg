@@ -52,3 +52,5 @@ The API is available at `/api`, `/svg`, `/typing.svg`, and `/?lines=...`.
 The generator supports up to 16 lines, 100 graphemes per line, 2400×1200 dimensions, and 30 seconds per timing setting. SVG animation support and font availability vary by viewer. No external fonts are fetched. Static GitHub Pages alone cannot serve the dynamic API.
 
 Nicholas Game Productions · NGP Typing SVG
+
+`/admin/` opens the typing service section of the existing protected NGP administration hub. No admin credentials are accepted by the public image generator.

@@ -10,6 +10,7 @@ export function handle(request) {
   if(!['GET','HEAD','OPTIONS'].includes(request.method))return new Response('Method not allowed',{status:405,headers:{Allow:'GET, HEAD, OPTIONS'}});
   if(request.method==='OPTIONS')return new Response(null,{status:204,headers:{'Access-Control-Allow-Origin':'*','Access-Control-Allow-Methods':'GET, HEAD, OPTIONS'}});
   const respond=(body,extra={},status=200)=>new Response(request.method==='HEAD'?null:body,{status,headers:{...headers,...extra}});
+  if(/^\/admin\/?$/.test(url.pathname))return respond(null,{Location:'https://nicholasgp.lol/admin/?service=typing','Cache-Control':'no-store'},302);
   if(url.pathname==='/health')return respond(JSON.stringify({status:'ok',service:'ngp-typing-svg',version:'1.1.0'}),{'Content-Type':'application/json'});
   if(url.pathname==='/icon.svg')return respond(icon,{'Content-Type':'image/svg+xml','Cache-Control':'public, max-age=86400'});
   if(imagePaths.has(url.pathname)||(url.pathname==='/'&&url.searchParams.has('lines'))){
