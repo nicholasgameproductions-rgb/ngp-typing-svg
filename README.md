@@ -1,6 +1,16 @@
 # NGP Typing SVG
 
-Animated text images by Nicholas Game Productions. A standalone SVG generator, web editor and HTTP API with no external runtime dependencies.
+[Open the editor](https://ngp-typing-svg.nicholasgameproductions.workers.dev/) · [NGP Hub](https://nicholasgp.lol/)
+
+Make animated typing text for GitHub profiles, websites or Discord. The project includes a web editor, SVG and GIF rendering, and a small HTTP API with no external runtime dependencies.
+
+## Quick example
+
+```markdown
+![Typing text](https://ngp-typing-svg.nicholasgameproductions.workers.dev/api?lines=hello+world%3Bbuilding+something&color=E5B6CB&center=true&width=600)
+```
+
+![Typing text](https://ngp-typing-svg.nicholasgameproductions.workers.dev/api?lines=hello+world%3Bbuilding+something&color=E5B6CB&center=true&width=600)
 
 ## Deploy
 
@@ -16,7 +26,7 @@ GIFs use a built-in pixel font (ASCII plus a few extra characters), binary trans
 
 Node.js 20 or newer is required. Run `npm test` to check the generator, and `npm start` to serve it on http://localhost:8787. Set PORT to override the default.
 
-## Embed
+## API and embed options
 
 Open your deployed Worker URL to customize your SVG, copy the Markdown/HTML embed or download the animated image.
 
