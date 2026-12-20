@@ -23,7 +23,7 @@ export function handle(request) {
     }
     return respond(renderSVG(url.searchParams),{'Content-Type':'image/svg+xml; charset=utf-8','Cache-Control':'public, max-age=300','Access-Control-Allow-Origin':'*','Content-Security-Policy':"default-src 'none'; style-src 'unsafe-inline'; sandbox"});
   }
-  if(url.pathname==='/'||url.pathname==='/demo'||url.pathname==='/demo/')return respond(page,{'Content-Type':'text/html; charset=utf-8','Content-Security-Policy':"default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' blob:; object-src 'none'; base-uri 'none'"});
+  if(url.pathname==='/'||url.pathname==='/demo'||url.pathname==='/demo/')return respond(page,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-cache','Content-Security-Policy':"default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' blob:; object-src 'none'; base-uri 'none'"});
   return respond('Not found',{'Content-Type':'text/plain'},404);
 }
 export default {fetch:handle};

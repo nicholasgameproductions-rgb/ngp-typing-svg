@@ -1,12 +1,173 @@
-export const page = `<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101114"><title>NGP Typing SVG</title><link rel="icon" href="/icon.svg" type="image/svg+xml"><style>
-:root{color-scheme:dark;font-family:system-ui,sans-serif;--bg:#101114;--panel:#181a1e;--line:#30333a;--text:#e9eaf0;--muted:#9a9eaa;--accent:#a9c7ff}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text)}header,main,footer{max-width:1100px;margin:auto;padding:24px}header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:10px;font-weight:750}.logo{display:grid;place-items:center;width:34px;height:34px;border:1px solid #647baa;border-radius:8px;color:var(--accent);font-size:15px}.tag{color:var(--muted);font-size:13px}h1{font-size:clamp(30px,5vw,48px);letter-spacing:-.055em;margin:20px 0 8px}p{color:var(--muted);line-height:1.55}h2{font-size:16px;margin:0 0 14px}main{padding-top:30px}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:26px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;min-width:0}.stack{display:grid;gap:18px;align-content:start}.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}label{font-size:13px;display:grid;gap:6px;color:#c4c6d0}input,textarea,select,button{font:inherit;border:1px solid #3a3e47;border-radius:7px;background:#101216;color:var(--text);padding:10px;min-width:0;width:100%}textarea{resize:vertical;min-height:108px;line-height:1.5}input:focus,textarea:focus,select:focus{outline:2px solid #7e9acf;outline-offset:1px}.wide{grid-column:1/-1}.checks{display:flex;flex-wrap:wrap;gap:12px 18px;margin:16px 0}.checks label{display:flex;align-items:center;gap:6px}input[type=checkbox]{width:auto;accent-color:#a9c7ff}.preview{min-height:180px;display:grid;place-items:center;overflow:auto;background:#0d1117;border:1px solid #333740;border-radius:8px;padding:12px}.preview img{max-width:100%;height:auto}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}button{cursor:pointer;width:auto;font-weight:650;font-size:13px}button:hover{border-color:#a9c7ff}.primary{background:#a9c7ff;color:#121a2b;border-color:#a9c7ff}.output{font:12px/1.5 ui-monospace,monospace;min-height:75px;margin-top:8px}.small{font-size:12px;color:var(--muted)}.status{min-height:20px;color:var(--accent);font-size:13px}footer{font-size:12px;color:var(--muted);border-top:1px solid var(--line);margin-top:30px}a{color:var(--accent)}@media(max-width:740px){.layout{grid-template-columns:1fr}header,main,footer{padding:16px}.tag{display:none}}
-</style></head><body><header><div class="brand"><span class="logo">N<span style="color:#eef3ff">/</span></span> NGP Typing SVG</div><span class="tag">Nicholas Game Productions</span></header><main><h1>Make your text move.</h1><p>Animated SVGs for GitHub, plus animated GIFs for Discord and other chat apps. No account required.</p><div class="layout"><section class="panel"><h2>Customize</h2><form id="settings"><div class="fields"><label class="wide">Text (one line per row)<textarea name="lines" maxlength="3000">Nicholas Game Productions
-Building things that matter.
-Welcome to my profile.</textarea></label><label>Font<select name="font"><option>monospace</option><option>system-ui</option><option>sans-serif</option><option>serif</option><option>Courier New</option><option>Georgia</option></select></label><label>Size (px)<input type="number" name="size" value="24" min="8" max="160"></label><label>Text color<input name="color" value="E6EDF3" maxlength="9"></label><label>Background<input name="background" value="00000000" maxlength="9"></label><label>Width (px)<input type="number" name="width" value="500" min="40" max="2400"></label><label>Height (px)<input type="number" name="height" value="64" min="20" max="1200"></label><label>Duration (ms)<input type="number" name="duration" value="3500" min="100" max="30000"></label><label>Pause (ms)<input type="number" name="pause" value="500" min="0" max="30000"></label><label>Delay (ms)<input type="number" name="delay" value="0" min="0" max="30000"></label><label>Font weight<select name="weight"><option>400</option><option selected>500</option><option>600</option><option>700</option><option>900</option></select></label><label>Letter spacing<input name="letterSpacing" placeholder="normal"></label><label>Padding (px)<input type="number" name="padding" value="8" min="0" max="100"></label></div><div class="checks"><label><input type="checkbox" name="center" checked>Centered</label><label><input type="checkbox" name="vCenter" checked>Vertical center</label><label><input type="checkbox" name="repeat" checked>Loop</label><label><input type="checkbox" name="multiline">Stack lines</label></div><div class="actions"><button class="primary" type="submit">Update preview</button><button id="reset" type="reset">Reset</button></div></form></section><div class="stack"><section class="panel"><h2>Live preview</h2><div class="preview"><img id="preview" alt="Animated text preview"></div><div class="actions"><button id="replay">Replay</button><button id="download">Download SVG</button><button id="downloadGif">Download GIF</button></div><p class="small">Rendering uses SVG animation, without scripts inside the image. For Discord, use the GIF URL or upload the GIF. GIFs use a built-in pixel font.</p></section><section class="panel"><h2>Share your animation</h2><label>Format<select id="format"><option value="markdown">GitHub Markdown</option><option value="url">Direct SVG URL</option><option value="gif">Discord / GIF URL</option><option value="html">HTML image</option></select></label><textarea class="output" id="output" aria-label="Generated embed code" readonly></textarea><div class="actions"><button class="primary" id="copy">Copy</button><button id="open">Open image</button></div><div id="status" class="status" role="status"></div></section></div></div></main><footer>NGP Typing SVG · Nicholas Game Productions · v1.1.0</footer><script>
-const form=document.querySelector('#settings'), preview=document.querySelector('#preview'), output=document.querySelector('#output'), format=document.querySelector('#format'), status=document.querySelector('#status');let url='',timer;
-function update(){const p=new URLSearchParams();for(const [k,v] of new FormData(form)){if(!['center','vCenter','repeat','multiline'].includes(k))p.set(k,k==='lines'?v.split(/\\r?\\n/).filter(s=>s.trim()).join(';'):v)}for(const k of ['center','vCenter','repeat','multiline'])p.set(k,String(form.elements[k].checked));url=location.origin+'/api?'+p.toString();preview.src=format.value==='gif'?gifURL():url;embed();status.textContent='';}
-function gifURL(){return url.replace('/api?','/typing.gif?');}
-function embed(){output.value=format.value==='gif'?gifURL():format.value==='url'?url:format.value==='html'?'<img src="'+url.replaceAll('&','&amp;')+'" alt="Typing SVG">':'![Typing SVG]('+url+')';}
-form.addEventListener('submit',e=>{e.preventDefault();clearTimeout(timer);update()});form.addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(update,250)});form.addEventListener('reset',()=>setTimeout(update,0));format.addEventListener('change',()=>{embed();preview.src=format.value==='gif'?gifURL():url});document.querySelector('#replay').onclick=()=>{preview.src=(format.value==='gif'?gifURL():url)+'&_='+Date.now()};document.querySelector('#open').onclick=()=>window.open(format.value==='gif'?gifURL():url,'_blank','noopener');document.querySelector('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(output.value)}catch{output.select();if(!document.execCommand('copy')){status.textContent='Select and copy the code manually.';return}}status.textContent='Copied.'};document.querySelector('#download').onclick=async()=>{try{const res=await fetch(url);if(!res.ok)throw Error();const blob=await res.blob();const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ngp-typing.svg';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}catch{status.textContent='Download failed. Open the SVG and save it instead.'}};document.querySelector('#downloadGif').onclick=async()=>{try{const res=await fetch(gifURL());if(!res.ok)throw Error(await res.text());const blob=await res.blob();const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ngp-typing.gif';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}catch(e){status.textContent='GIF download failed: '+e.message}};update();
-</script></body></html>`;
+export const page = String.raw`<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#171719">
+<title>NGP Typing SVG</title>
+<link rel="canonical" href="https://nicholasgp.lol/typingsvg">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<style>
+:root{color-scheme:dark;--bg:#141416;--panel:#19191b;--input:#111113;--line:#303034;--text:#e8e8e9;--muted:#a2a2a8;--accent:#d9c8d2;--mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;color:var(--text);background:var(--bg)}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}button,input,select,textarea{font:inherit;color:inherit}button,a,input,select,textarea{outline-offset:3px}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent)}
+.top{border-bottom:1px solid var(--line);background:var(--panel)}.top-inner{max-width:1160px;margin:auto;min-height:56px;padding:0 24px;display:flex;align-items:center;gap:14px}.brand{font-weight:650;letter-spacing:-.025em}.slash,.top-links{color:var(--muted)}.top-links{margin-left:auto;display:flex;gap:18px;font-size:13px}.current{font-weight:550}
+main{max-width:1160px;margin:0 auto;padding:30px 24px 48px}h1{font-size:25px;font-weight:620;letter-spacing:-.035em;line-height:1.25;margin:0 0 4px}.intro{margin:0 0 24px;color:var(--muted);font-size:13px}
+.workspace{display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr);border:1px solid var(--line);background:var(--panel);border-radius:6px;overflow:clip;align-items:start}.editor{border-right:1px solid var(--line);min-width:0}.section{padding:17px 18px;border-bottom:1px solid var(--line)}.section:last-child{border:0}.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}h2,h3{font-size:13px;font-weight:600;margin:0}.quiet{color:var(--muted);font-size:12px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px 12px}.wide{grid-column:1/-1}
+label.field{display:grid;gap:5px;color:var(--muted);font-size:12px;min-width:0}input:not([type=checkbox]),select,textarea{width:100%;min-width:0;border:1px solid #38383d;border-radius:4px;background:var(--input);padding:7px 9px;min-height:34px;color:var(--text)}textarea{resize:vertical;font-family:var(--mono);line-height:1.65;font-size:13px}#lines{min-height:126px}input[type=number]{font-variant-numeric:tabular-nums}input[type=checkbox]{accent-color:var(--accent);margin:0}.checks{display:grid;grid-template-columns:1fr 1fr;gap:11px 8px}.checks label{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text)}
+button,.button{border:1px solid #3b3b40;background:#242427;border-radius:4px;color:var(--text);padding:6px 11px;min-height:32px;cursor:pointer;font-size:12px;font-weight:550;white-space:nowrap}button:hover,.button:hover{background:#303034;border-color:#56565d;text-decoration:none}button:disabled{opacity:.5;cursor:wait}.primary{background:#e2d9df;border-color:#e2d9df;color:#201d20}.primary:hover{background:#f1e8ed;border-color:#f1e8ed}.plain{background:none;border-color:transparent;color:var(--muted)}.plain:hover{color:var(--text)}.actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.result{min-width:0;position:sticky;top:0;align-self:start}.result .section{padding:17px 20px}.result .section-head{min-height:32px}.mode{display:flex;gap:0}.mode button{border-radius:0;min-width:47px;background:var(--input);color:var(--muted)}.mode button:first-child{border-radius:4px 0 0 4px}.mode button:last-child{border-radius:0 4px 4px 0;border-left:0}.mode button[aria-pressed=true]{background:#303034;color:var(--text)}
+.preview{min-height:254px;display:grid;place-items:center;padding:26px 16px;overflow:auto;border:1px solid var(--line);border-radius:4px;background-color:#0e1013;background-image:linear-gradient(45deg,#15171a 25%,transparent 25%),linear-gradient(-45deg,#15171a 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#15171a 75%),linear-gradient(-45deg,transparent 75%,#15171a 75%);background-size:20px 20px;background-position:0 0,0 10px,10px -10px,-10px 0}.preview img{display:block;max-width:100%;height:auto}.preview img[hidden]{display:none}.preview-note{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:10px;min-height:18px;color:var(--muted);font-size:12px}#previewState[data-error=true]{color:#e4a1a1}.export-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:9px}.export-head select{width:auto;max-width:100%;font-size:12px}.output{font-size:12px;min-height:104px;word-break:break-all}.export-actions{margin-top:9px}.status{min-height:18px;margin:10px 0 0;color:var(--muted);font-size:12px}.status[data-error=true]{color:#e4a1a1}.help{font-size:12px;color:var(--muted);margin:0;line-height:1.6}.help code{font-family:var(--mono);color:var(--text)}footer{max-width:1160px;margin:auto;padding:0 24px 22px;color:var(--muted);font-size:12px;display:flex;gap:14px}
+@media(max-width:760px){.top-inner{padding:0 15px;gap:9px}.top-links{gap:12px}main{padding:22px 14px 30px}.workspace{grid-template-columns:minmax(0,1fr)}.editor{border-right:0;border-bottom:1px solid var(--line)}.result{position:static}.preview{min-height:185px}.section,.result .section{padding:15px}.export-head{flex-wrap:wrap}footer{padding:0 14px 18px}}
+label.field,.help,.checks label,.preview-note,.status{font-size:14px}
+@media(max-width:760px){input:not([type=checkbox]),select,textarea{font-size:16px}.actions button{min-height:40px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-inner"><a class="brand" href="https://nicholasgp.lol/">ngp.lol</a><span class="slash">/</span><span class="current">typing svg</span><nav class="top-links" aria-label="Links"><a href="https://nicholasgp.lol/tools/">Tools</a><a href="https://github.com/nicholasgameproductions-rgb/ngp-typing-svg">Source</a></nav></div></header>
+<main>
+<h1>Typing SVG</h1><p class="intro">Animated text for your profile or README. SVG and GIF.</p>
+<div class="workspace">
+<form id="settings" class="editor">
+<section class="section"><div class="section-head"><h2>Text</h2><button class="plain" id="reset" type="reset">Reset</button></div>
+<label class="field" for="lines">One phrase per line</label>
+<textarea id="lines" name="lines" maxlength="3000" spellcheck="false">hello there.
+welcome to my profile.</textarea><div class="quiet" id="lineCount" aria-live="polite">2 lines</div>
+</section>
+<section class="section"><div class="section-head"><h2>Appearance</h2></div><div class="grid">
+<label class="field">Font<select name="font"><option>monospace</option><option>system-ui</option><option>sans-serif</option><option>serif</option><option>Courier New</option><option>Georgia</option></select></label>
+<label class="field">Font size (px)<input type="number" name="size" value="24" min="8" max="160"></label>
+<label class="field">Text color<input name="color" value="E6EDF3" maxlength="9" spellcheck="false"></label>
+<label class="field">Background<input name="background" value="00000000" maxlength="9" spellcheck="false"></label>
+<label class="field">Font weight<select name="weight"><option>400</option><option selected>500</option><option>600</option><option>700</option><option>900</option></select></label>
+<label class="field">Letter spacing<input name="letterSpacing" placeholder="normal"></label>
+</div></section>
+<section class="section"><div class="section-head"><h2>Canvas</h2></div><div class="grid">
+<label class="field">Width (px)<input type="number" name="width" value="500" min="40" max="2400"></label>
+<label class="field">Height (px)<input type="number" name="height" value="64" min="20" max="1200"></label>
+<label class="field">Padding (px)<input type="number" name="padding" value="8" min="0" max="100"></label>
+</div><div class="checks" style="margin-top:14px"><label><input type="checkbox" name="center" checked>Center text</label><label><input type="checkbox" name="vCenter" checked>Vertical center</label><label><input type="checkbox" name="multiline">Stack lines</label></div></section>
+<section class="section"><div class="section-head"><h2>Animation</h2></div><div class="grid">
+<label class="field">Duration (ms)<input type="number" name="duration" value="3500" min="100" max="30000"></label>
+<label class="field">Pause (ms)<input type="number" name="pause" value="500" min="0" max="30000"></label>
+<label class="field">Delay (ms)<input type="number" name="delay" value="0" min="0" max="30000"></label>
+</div><div class="checks" style="margin-top:14px"><label><input type="checkbox" name="repeat" checked>Loop</label></div><div class="actions" style="margin-top:16px"><button type="submit">Update preview</button></div></section>
+</form>
+<div class="result">
+<section class="section"><div class="section-head"><h2>Preview</h2><div class="actions"><div class="mode" aria-label="Preview format"><button id="svgMode" aria-pressed="true" type="button">SVG</button><button id="gifMode" aria-pressed="false" type="button">GIF</button></div><button id="replay" type="button">Replay</button></div></div>
+<div class="preview"><img id="preview" alt="Animated typing preview"></div><div class="preview-note"><span id="dimensions"></span><span id="previewState" role="status"></span></div></section>
+<section class="section"><div class="export-head"><h2>Export</h2><select id="format" aria-label="Export format"><option value="markdown">GitHub Markdown</option><option value="url">SVG URL</option><option value="gif">GIF URL (Discord)</option><option value="html">HTML image</option></select></div>
+<textarea class="output" id="output" aria-label="Generated embed code" readonly spellcheck="false"></textarea>
+<div class="actions export-actions"><button class="primary" id="copy" type="button">Copy</button><button id="open" type="button">Open image</button><button id="download" type="button">Save SVG</button><button id="downloadGif" type="button">Save GIF</button></div><p id="status" class="status" role="status"></p></section>
+<section class="section"><p class="help">Choose Markdown for a GitHub README or GIF for Discord. GIFs use a pixel font and support up to 1200 × 300 px and 120 seconds.</p></section>
+</div></div>
+</main>
+<footer><span>nicholas game productions</span><a href="https://nicholasgp.lol/status/">status</a></footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const form=$('settings'),preview=$('preview'),output=$('output'),format=$('format'),status=$('status'),previewState=$('previewState');
+const svgBase=location.origin+'/api?';
+let url='',timer,mode='svg',revision=0,lastSVG='markdown';
+const segments=new Intl.Segmenter(undefined,{granularity:'grapheme'});
+function invalidate(message){
+  revision++;
+  url='';output.value='';
+  preview.removeAttribute('src');
+  $('dimensions').textContent='';
+  previewNote(message,true);
+  note('');
+  return false;
+}
+
+function note(text,error=false){status.textContent=text;status.dataset.error=String(error)}
+function previewNote(text,error=false){previewState.textContent=text;previewState.dataset.error=String(error)}
+function gifURL(){return url.replace('/api?','/typing.gif?')}
+function imageURL(){return mode==='gif'?gifURL():url}
+function exportURL(){return format.value==='gif'?gifURL():url}
+function embed(){
+  const chosen=exportURL();
+  output.value=format.value==='markdown'?'![Typing SVG]('+chosen+')':format.value==='html'?'<img src="'+chosen.replaceAll('&','&amp;')+'" alt="Typing SVG">':chosen;
+}
+function setMode(next){
+  mode=next;
+  if(mode==='gif'){
+    if(format.value!=='gif')lastSVG=format.value;
+    format.value='gif';
+  }else{
+    if(format.value==='gif')format.value=lastSVG;
+    lastSVG=format.value;
+  }
+  $('svgMode').setAttribute('aria-pressed',String(mode==='svg'));
+  $('gifMode').setAttribute('aria-pressed',String(mode==='gif'));
+  update();
+}
+function update(force=false){
+  clearTimeout(timer);
+  if(!form.checkValidity())return invalidate('Check the highlighted fields.');
+  const lines=form.elements.lines.value.split(/\r?\n/).filter(s=>s.trim());
+  $('lineCount').textContent=lines.length+' / 16 lines';
+  if(!lines.length||lines.length>16||lines.some(s=>Array.from(segments.segment(s)).length>100)){
+    return invalidate('Enter 1–16 phrases, up to 100 characters each.');
+  }
+  const p=new URLSearchParams(new FormData(form));
+  p.set('lines',lines.join('\n'));
+  p.set('separator','\n');
+  for(const k of ['center','vCenter','repeat','multiline'])p.set(k,String(form.elements[k].checked));
+  if(p.toString().length>23950)return invalidate('Shorten the text to fit the image URL.');
+  url=svgBase+p.toString();
+  embed();
+  const w=Number(p.get('width')),h=Number(p.get('height'));
+  $('dimensions').textContent=mode==='gif'?Math.min(w,1200)+' × '+Math.min(h,300)+' px':w+' × '+h+' px';
+  const src=imageURL()+(force?'&_='+Date.now():'');
+  const ticket=++revision;
+  previewNote(mode==='gif'?'Rendering GIF…':'Loading…');
+  preview.onload=()=>{if(ticket===revision)previewNote('')};
+  preview.onerror=()=>{if(ticket===revision)previewNote('Preview failed. Try smaller dimensions or a shorter animation.',true)};
+  if(preview.getAttribute('src')!==src)preview.src=src;
+  else if(preview.complete)previewNote(preview.naturalWidth?'':'Preview failed.',!preview.naturalWidth);
+  note('');
+  return true;
+}
+function schedule(){
+  clearTimeout(timer);
+  output.value='';
+  timer=setTimeout(update,mode==='gif'?600:180);
+}
+form.addEventListener('submit',e=>{e.preventDefault();update(true)});
+form.addEventListener('input',schedule);
+form.addEventListener('reset',()=>setTimeout(()=>{format.value='markdown';setMode('svg')},0));
+format.addEventListener('change',()=>setMode(format.value==='gif'?'gif':'svg'));
+$('svgMode').onclick=()=>setMode('svg');
+$('gifMode').onclick=()=>setMode('gif');
+$('replay').onclick=()=>update(true);
+$('open').onclick=()=>{if(update())window.open(exportURL(),'_blank','noopener')};
+$('copy').onclick=async()=>{
+  if(!update())return;
+  try{await navigator.clipboard.writeText(output.value)}
+  catch{
+    output.focus();output.select();
+    let copied=false;
+    try{copied=document.execCommand('copy')}catch{}
+    if(!copied){note('Select and copy the text manually.',true);return}
+  }
+  note('Copied.');
+};
+async function save(kind,button){
+  if(!update())return;
+  button.disabled=true;note('Preparing '+kind.toUpperCase()+'…');
+  try{
+    const res=await fetch(kind==='gif'?gifURL():url,{signal:AbortSignal.timeout(20000)});
+    if(res.status===400&&kind==='gif')throw Error((await res.text()).slice(0,200));
+    if(!res.ok||!res.headers.get('content-type')?.includes(kind==='gif'?'image/gif':'image/svg+xml'))throw Error('Image generation failed ('+res.status+').');
+    const href=URL.createObjectURL(await res.blob()),a=document.createElement('a');
+    a.href=href;a.download='ngp-typing.'+kind;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(href),1000);note('Saved '+kind.toUpperCase()+'.');
+  }catch(e){note(e.message||'Download failed.',true)}
+  finally{button.disabled=false}
+}
+$('download').onclick=()=>save('svg',$('download'));
+$('downloadGif').onclick=()=>save('gif',$('downloadGif'));
+update();
+</script>
+</body>
+</html>
+`;
