@@ -4,6 +4,14 @@
 
 Make animated typing text for GitHub profiles, websites or Discord. The project includes a web editor, SVG and GIF rendering, and a small HTTP API with no external runtime dependencies.
 
+## Make an animation
+
+1. Enter one phrase per line. Choose **SVG** for a scalable image or **GIF** for a destination that needs an animated bitmap.
+2. Select **Fit canvas** if the preview clips your text. **Undo fit** restores the previous size.
+3. Copy the embed code or download the image. **Copy edit link** includes the phrases and settings in the link, so share it only with people who should see them.
+
+**Undo** and **Redo** keep the last 30 edits, including resets and format changes. For a checkpoint that survives reloading the tab, use **Save draft** and **Restore**. The [Hub editor](https://nicholasgp.lol/typingsvg/) has its own tab storage.
+
 ## Quick example
 
 ```markdown
